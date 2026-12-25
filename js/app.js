@@ -54,9 +54,14 @@
   };
   const reglages = $('.reglages'); reglages.addEventListener('input', calculer); reglages.addEventListener('reset', () => setTimeout(calculer)); reglages.addEventListener('submit', e => e.preventDefault()); calculer();
 
+  /* Verre : reflet qui suit le pointeur, et carte ouverte refermée par un clic n'importe où dessus */
+  const VERRE = '.carte, .reglages, .bleu, .swot > div, .reperes > div, .annees li, .contact > div, .liste-pays, .poles > div, #plateforme .trois > div, #impacts .trois > div';
+  if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', e => { const v = e.target.closest?.(VERRE); if (!v) return; const r = v.getBoundingClientRect(); v.style.setProperty('--x', e.clientX - r.left + 'px'); v.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true });
+  $$('.carte .bio').forEach(b => b.addEventListener('click', () => { if (!getSelection().toString()) b.parentElement.open = false; }));
+
   /* Fiches des membres depuis l'organigramme */
   const fiche = $('#fiche-membre'), corps = $('div', fiche);
-  const montrer = id => { const li = $('#m-' + id); corps.innerHTML = ''; corps.append($('img', li).cloneNode(), ...[...$('div', li).children].map(n => n.cloneNode(true))); fiche.showModal(); };
+  const montrer = id => { const c = $('#m-' + id); corps.replaceChildren(...['img', 'h3', '.fct', '.bio'].map(s => $(s, c).cloneNode(true))); fiche.showModal(); };
   $$('g.membre').forEach(g => { const li = $('#m-' + g.dataset.membre); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Présentation de ' + $('h3', li).textContent); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); montrer(g.dataset.membre); } }); });
   document.addEventListener('click', e => { const m = e.target.closest('[data-membre]'); if (m) montrer(m.dataset.membre); if (e.target === fiche || (e.target.closest('.fermer') && fiche.contains(e.target))) fiche.close(); });
 })();
