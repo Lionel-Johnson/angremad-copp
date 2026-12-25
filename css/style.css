@@ -74,11 +74,11 @@ h3.grand{font-size:24px;color:var(--marine);margin-top:44px!important}
 h4{font-size:19px;color:var(--marine)}
 .note{background:var(--brume);border-radius:8px;padding:18px 24px;font-size:19px;line-height:1.5}
 .source{font-size:18px;color:var(--gris);line-height:1.45}
-@media (min-width:760px){.corps>p,.lecture p,.demi>p,.note,.lots p{text-align:justify;hyphens:none}}
+.corps>p,.lecture p,.demi>p,.note,.lots p,.source,.bleu p,.monde p,.deux dd,.trois dd,.bio,.liste-pays p,.accueil .objet{text-align:justify;hyphens:none}
 .puces li{position:relative;padding-left:22px}.puces li+li{margin-top:7px}.puces li::before{content:"";position:absolute;left:1px;top:.5em;width:11px;height:11px;border-radius:50%;background:#ff7a00}.plein .puces li::before{background:var(--or)}
 .etiquettes{display:flex;flex-wrap:wrap;gap:10px}.etiquettes li{background:var(--brume);border-radius:20px;padding:6px 18px}
 .deux,.trois,.duo{display:grid;gap:24px 48px}.puces.trois{gap:7px 40px}.puces.trois li+li{margin-top:0}
-@media (min-width:760px){.deux,.duo{grid-template-columns:1fr 1fr}.trois{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.deux{grid-template-columns:1fr 1fr}.trois{grid-template-columns:repeat(3,1fr)}}@media (min-width:900px){.duo{grid-template-columns:1fr 1fr}}@media (max-width:1100px){dl.trois{grid-template-columns:1fr}}
 .duo>div>h3.grand{margin:0 0 14px!important}.trois h4{margin-bottom:12px}
 dt{font-weight:700;color:var(--marine)}
 .lignes>div{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--trait)}@media (min-width:640px){.lignes>div{grid-template-columns:290px 1fr}}
@@ -219,7 +219,7 @@ dialog::backdrop{background:rgba(2,20,98,.5);-webkit-backdrop-filter:blur(9px);b
 .carte[open] .signe{background:var(--or)}.carte[open] .signe::before,.carte[open] .signe::after{background:var(--nuit)}.carte[open] .signe::after{transform:rotate(0)}
 .carte[open]{background:radial-gradient(320px circle at var(--x,-400px) var(--y,-400px),rgba(255,255,255,.14),transparent 70%),linear-gradient(150deg,rgba(14,62,214,.95),rgba(8,42,180,.96) 45%,rgba(3,24,132,.97))}
 @media (hover:hover){.carte:hover img{transform:scale(1.05)}.carte:hover .signe{background:rgba(255,255,255,.26)}.carte[open]:hover .signe{background:var(--or-clair)}}
-.bio{margin:0 24px;padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.22);cursor:pointer}@media (min-width:760px){.bio{text-align:justify;hyphens:none}}
+.bio{margin:0 24px;padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.22);cursor:pointer}
 .carte::details-content{height:0;opacity:0;overflow:clip;transition:height .42s cubic-bezier(.2,.8,.2,1),opacity .3s,content-visibility .42s allow-discrete}.carte[open]::details-content{height:auto;opacity:1}
 .nuitee .note{color:#fff;background:rgba(6,36,160,.90);-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);border:1px solid rgba(255,255,255,.2);border-radius:16px}
 @media (max-width:900px){.carte summary{gap:16px;padding:16px}.carte img{width:78px;height:78px}.carte h3{font-size:18.5px}.signe{width:34px;height:34px}.bio{margin:0 18px;padding:14px 0 20px}:root{--flou:blur(14px) saturate(150%)}}
