@@ -31,7 +31,7 @@
   };
   if (calme || !webgl) figer();
   else if (window.Scene3D) lancer();
-  else addEventListener('load', () => { const s = document.createElement('script'); s.src = 'js/scene.js'; s.onload = lancer; s.onerror = figer; document.body.append(s); });
+  else addEventListener('load', () => { const s = document.createElement('script'); s.src = 'js/scene.js?v=4'; s.onload = lancer; s.onerror = figer; document.body.append(s); });
 
   $$('.liste-pays button').forEach(b => b.addEventListener('click', () => {
     const actif = b.getAttribute('aria-pressed') === 'true'; $$('.liste-pays button').forEach(x => x.setAttribute('aria-pressed', 'false'));
