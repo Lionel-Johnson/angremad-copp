@@ -10,12 +10,12 @@ Envoyer tout le contenu de ce dossier à la racine de l'hébergement.
 
 Chaque section a un bouton « Commenter ». On peut aussi sélectionner un passage, puis cliquer sur « Commenter ce passage ».
 
-* Hébergement avec PHP 8.1 ou plus : `envoyer.php` transmet la remarque directement par e-mail.
-* Hébergement sans PHP, comme GitHub Pages : la messagerie du visiteur s'ouvre avec le texte prêt à envoyer.
+* La remarque part directement par e-mail grâce au service FormSubmit (`js/envoi.js`). L'adresse doit être confirmée une fois.
+* Si le service ne répond pas, la messagerie du visiteur s'ouvre avec le texte prêt à envoyer.
 
 ## Réglages
 
-* Adresse qui reçoit les remarques : `js/config.js` (courrielRemarques) et `envoyer.php` (DESTINATAIRE).
+* Adresse qui reçoit les remarques : `js/config.js` (courrielRemarques).
 * Numéro WhatsApp : chercher `wa.me/24177366896` dans `index.html`.
 
 ## Organisation

@@ -466,6 +466,7 @@
       <fieldset><legend>Type de remarque</legend><label><input type="radio" name="type" value="Correction" checked><span>Correction</span></label><label><input type="radio" name="type" value="Ajout"><span>Ajout</span></label><label><input type="radio" name="type" value="Suppression"><span>Suppression</span></label><label><input type="radio" name="type" value="Question"><span>Question</span></label></fieldset>
       <label>Modification proposée <textarea name="texte" rows="6" maxlength="3000" required></textarea></label>
       <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></p>
+      <p class="source">Votre remarque est transmise à l’équipe par le service FormSubmit.</p>
       <p class="retour" role="status" aria-live="polite"></p>
       <div class="boutons"><button class="bouton or" type="submit" value="envoyer">Envoyer la remarque</button><button class="bouton" type="button" id="garder">Garder et continuer la lecture</button></div>
     </form>
@@ -476,9 +477,10 @@
 
   <dialog class="fiche" id="fiche-membre" aria-label="Présentation du membre"><button class="fermer" type="button">Fermer</button><div></div></dialog>
 
-  <script src="js/config.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/envoi.js?v=2"></script>
   <script src="js/gains.js"></script>
-  <script src="js/remarques.js" defer></script>
+  <script src="js/remarques.js?v=2" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

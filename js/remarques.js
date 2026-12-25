@@ -1,5 +1,5 @@
 // Remarques des collaborateurs : par section ou sur un passage sélectionné.
-// Envoi direct par envoyer.php ; à défaut, ouverture de la messagerie avec le texte prêt.
+// Envoi direct par js/envoi.js ; à défaut, ouverture de la messagerie avec le texte prêt.
 (() => {
   const $ = (s, r = document) => r.querySelector(s); const CLE = 'angremad-remarques';
   const volet = $('#volet-remarque'), form = $('#form-remarque'), retour = $('.retour', form), citation = $('#r-passage'), nomSection = $('#r-section'), attente = $('.attente'), compteur = $('.gardees'), citer = $('.citer');
@@ -38,9 +38,10 @@
 
   const envoyer = async liste => {
     retenir(); dire('Envoi en cours.'); const boutons = [...volet.querySelectorAll('button')]; boutons.forEach(b => b.disabled = true); let ok = false;
-    if (location.protocol.startsWith('http') && window.CONFIG.envoi) { try { const r = await fetch(window.CONFIG.envoi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: form.nom.value.trim(), courriel: form.courriel.value.trim(), site_web: form.site_web.value, remarques: liste }) }); ok = r.ok && (await r.json()).ok === true; } catch { ok = false; } }
+    const etat = await window.transmettre({ nom: form.nom.value.trim(), courriel: form.courriel.value.trim(), piege: form.site_web.value, remarques: liste }); ok = etat === 'envoye';
     boutons.forEach(b => b.disabled = false);
     if (ok) return true;
+    if (etat === 'activation') { dire(`Premier envoi : un message de confirmation vient de partir vers ${window.CONFIG.courrielRemarques}. Il faut l’ouvrir et valider, puis envoyer la remarque à nouveau.`, 'ko'); return false; }
     const t = enTexte(liste); const sujet = `Modifications ANGREMAD-COPP, ${form.nom.value.trim()}`; const long = encodeURIComponent(t).length > 1800;
     dire(long ? 'Le texte est trop long pour être placé tout seul dans un e-mail. Copiez-le, puis collez-le dans le message qui s’ouvre.' : 'Votre messagerie s’ouvre avec le texte prêt : il reste à appuyer sur Envoyer. Si rien ne s’ouvre, copiez le texte.', 'ko');
     const c = document.createElement('button'); c.type = 'button'; c.className = 'bouton'; c.textContent = 'Copier le texte'; c.onclick = async () => { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; volet.append(a); a.select(); document.execCommand('copy'); a.remove(); } c.textContent = 'Texte copié'; }; retour.append(c);
